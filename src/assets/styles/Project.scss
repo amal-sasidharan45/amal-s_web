@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Mono:wght@300;400&family=Lato:wght@300;400&display=swap');
+
+// ── Variables ──────────────────────────────────────────────
+$accent:      #e06c4a;
+$accent-soft: rgba(224, 108, 74, 0.12);
+$text-main:  #fff;
+$text-muted:  #777;
+$text-light:  #aaa;
+$border:      rgba(0, 0, 0, 0.07);
+$card-bg:     #FFF;
+$section-bg:  #000000;
+$radius:      16px;
+$transition:  0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ── Section ────────────────────────────────────────────────
+.projects-section {
+  background: $section-bg;
+  padding: 100px 0 120px;
+  position: relative;
+  overflow: hidden;
+
+  // Subtle grid texture
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+}
+
+.projects-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+// ── Header ─────────────────────────────────────────────────
+.projects-header {
+  margin-bottom: 64px;
+}
+
+.projects-eyebrow {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $accent;
+  margin-bottom: 14px;
+}
+
+.projects-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: $text-main;
+  line-height: 1.1;
+  margin: 0 0 20px;
+  letter-spacing: -0.02em;
+}
+
+.projects-title-line {
+  width: 48px;
+  height: 3px;
+  background: $accent;
+  border-radius: 99px;
+}
+
+// ── Grid ───────────────────────────────────────────────────
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 580px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── Card ───────────────────────────────────────────────────
+.project-card {
+  background: $card-bg;
+  border-radius: $radius;
+  border: 1px solid $border;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: transform $transition, box-shadow $transition;
+
+  // Scroll-reveal
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow $transition;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+
+    .project-image {
+      transform: scale(1.06);
+    }
+
+    .project-image-overlay {
+      opacity: 1;
+    }
+  }
+}
+
+// ── Image ──────────────────────────────────────────────────
+.project-image-link {
+  display: block;
+  text-decoration: none;
+}
+
+.project-image-wrap {
+  position: relative;
+  width: 100%;
+  // Fixed aspect ratio — all images same height
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e8e8e8;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity $transition;
+  backdrop-filter: blur(2px);
+}
+
+.project-visit {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 8px 18px;
+  border-radius: 99px;
+}
+
+// ── Body ───────────────────────────────────────────────────
+.project-body {
+  padding: 22px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.project-index {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: $text-light;
+  letter-spacing: 0.06em;
+}
+
+.project-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $accent;
+  background: $accent-soft;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.project-title-link {
+  text-decoration: none;
+}
+
+.project-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: $text-main;
+  margin: 0 0 10px;
+  line-height: 1.25;
+  transition: color $transition;
+
+  .project-title-link:hover & {
+    color: $accent;
+  }
+}
+
+.project-desc {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: $text-muted;
+  margin: 0;
+  font-weight: 300;
+  flex: 1;
+}

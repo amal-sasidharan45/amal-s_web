@@ -1,0 +1,225 @@
+// ─── Design Tokens ────────────────────────────────────────────────────────────
+$color-bg:          #050f0b;
+$color-purple:      #5000ca;
+$color-black:       #111111;
+$color-text:        #111111;
+$color-placeholder: #999999;
+$color-border:      #d1d1d1;
+$color-border-focus:#5000ca;
+$color-white:       #ffffff;
+$font-display:      'DomaineDispNar-Medium', Georgia, serif;
+$transition:        all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ─── Section Wrapper ──────────────────────────────────────────────────────────
+#contact {
+  padding: 60px 0;
+}
+
+.contact_wrapper {
+  max-width: 760px;
+  margin: 0 auto;
+
+  h1 {
+    font-family: $font-display;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    font-size: 1rem;
+    margin-bottom: 0;
+    line-height: 1.6;
+    opacity: 0.7;
+  }
+
+  svg {
+    font-size: 1em;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+}
+
+// ─── Form Container ───────────────────────────────────────────────────────────
+.contact-form {
+  padding-top: 28px;
+  width: 100% !important;
+
+  button[type='button'],
+  button {
+    float: right;
+    background-color: $color-white;
+    color: $color-bg;
+    font-family: $font-display;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 10px 28px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    transition: $transition;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+
+    &:hover:not(:disabled) {
+      background-color: $color-purple;
+      color: $color-white;
+      border-color: $color-purple;
+      box-shadow: 0 4px 20px rgba(80, 0, 202, 0.35);
+      transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// ─── MUI Input Overrides — white bg, black text ───────────────────────────────
+.MuiInputBase-root {
+  background-color: $color-white !important;
+  border-radius: 8px !important;
+  transition: $transition !important;
+  width: 100% !important;
+
+  &:hover fieldset {
+    border-color: $color-black !important;
+  }
+
+  &.Mui-focused fieldset {
+    border-color: $color-border-focus !important;
+    border-width: 2px !important;
+  }
+
+  &.Mui-error fieldset {
+    border-color: #d32f2f !important;
+  }
+
+  &.Mui-disabled {
+    opacity: 0.6;
+  }
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: $color-border !important;
+  border-radius: 8px !important;
+  transition: $transition;
+}
+
+.MuiInputBase-input {
+  color: $color-text !important;
+  font-size: 0.95rem !important;
+  background-color: transparent !important;
+  caret-color: $color-purple;
+
+  &::placeholder {
+    color: $color-placeholder !important;
+    opacity: 1 !important;
+  }
+
+  // Kill autofill yellow
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus {
+    -webkit-text-fill-color: $color-text !important;
+    -webkit-box-shadow: 0 0 0 1000px $color-white inset !important;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+}
+
+// ─── Labels ───────────────────────────────────────────────────────────────────
+label,
+.MuiInputLabel-root {
+  font-size: 1rem !important;
+  font-family: $font-display !important;
+  color: #555555 !important;
+  transition: $transition !important;
+
+  &.Mui-focused {
+    color: $color-purple !important;
+  }
+
+  &.Mui-error {
+    color: #d32f2f !important;
+  }
+}
+
+// ─── Helper / Error Text ──────────────────────────────────────────────────────
+.MuiFormHelperText-root {
+  font-family: $font-display !important;
+  font-size: 0.78rem !important;
+  margin-top: 5px !important;
+
+  &.Mui-error {
+    color: #d32f2f !important;
+  }
+}
+
+// ─── Layout ───────────────────────────────────────────────────────────────────
+form {
+  width: 100% !important;
+}
+
+.form-flex {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 16px;
+
+  .MuiFormControl-root {
+    width: 100%;
+  }
+
+  @media (max-width: 560px) {
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+}
+
+.body-form {
+  width: 100% !important;
+  margin-bottom: 16px !important;
+
+  textarea {
+    scrollbar-width: thin;
+    scrollbar-color: $color-border transparent;
+
+    &::-webkit-scrollbar        { width: 6px; }
+    &::-webkit-scrollbar-track  { background: transparent; }
+    &::-webkit-scrollbar-thumb  { background-color: $color-border; border-radius: 3px; }
+  }
+}
+
+// ─── Status Banners ───────────────────────────────────────────────────────────
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-family: $font-display;
+  font-size: 0.92rem;
+  animation: bannerFadeIn 0.3s ease forwards;
+
+  &--success {
+    color: #1b5e20;
+    background-color: #e8f5e9;
+    border: 1px solid #a5d6a7;
+  }
+
+  &--error {
+    color: #b71c1c;
+    background-color: #ffebee;
+    border: 1px solid #ef9a9a;
+  }
+}
+
+@keyframes bannerFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,10 @@
+@font-face {
+  font-family: 'D-DIN';
+  src: url('../fonts/D-DIN.otf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: 'D-DIN', Arial, Verdana, sans-serif;
+}
